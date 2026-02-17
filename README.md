@@ -17,7 +17,7 @@ Requirements:
 
 - requirements.txt exists and is used during build (pip install -r requirements.txt)
 - pytest must be included/pinned in requirements.txt
-- The image must run tests by default (use: `CMD ["python", "-m", "pytest", "-v"]`).
+- The image must run tests by default (use: `CMD ["pytest", "-v"]`).
 - The build must install dependencies from `requirements.txt`.
 
 ### 2) requirements.txt (required)
@@ -51,9 +51,9 @@ Your tasks:
 - Do not introduce extra tooling unless required.
 - You may add tests and the smallest code change needed to fix the bug.
 
-### 5) EXPLANATION.md (required)
+### 5) Explanation.md (required)
 
-Create `EXPLANATION.md` (max 250 words) containing:
+Create `Explanation.md` (max 250 words) containing:
 
 - **What was the bug?**
 - **Why did it happen?**
@@ -63,3 +63,19 @@ Create `EXPLANATION.md` (max 250 words) containing:
 ## Submission
 
 - Submit a public GitHub repository URL containing your solution to the Google form link provided.
+
+## How to run tests locally
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+pytest -v
+```
+
+## How to build and run tests with Docker
+
+```bash
+docker build -t ai-experts-assignment .
+docker run --rm ai-experts-assignment
+```
